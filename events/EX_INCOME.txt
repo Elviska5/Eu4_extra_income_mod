@@ -1,0 +1,288 @@
+# made by Elviska/Klop6
+namespace = exim
+
+
+
+
+#Starting Event
+country_event = {
+	id = exim.1
+	title = exim.1.1.1
+	desc = exim.1.1.2
+	picture = ARTWORK_eventPicture
+	
+
+	
+	trigger = {
+		was_player = yes
+		AI = no
+		ai = no
+		NOT = { has_global_flag = ex_fire_starting_event }
+	}
+	
+	#fire_only_once = yes		#cant be -> event must be able to be firem more
+
+	option = {	#Player only
+		name = exim.1.2.1
+		set_global_flag = ex_income_player
+		set_global_flag = ex_fire_starting_event
+		clr_global_flag = ex_income_all	
+		clr_global_flag = ex_income_disabled
+		country_event = { 
+			id = exim.2
+			days = 0
+			}
+	}
+	
+	option = {	   #for all ai + player
+		name = exim.1.2.2
+		set_global_flag = ex_income_all
+		set_global_flag = ex_fire_starting_event
+		clr_global_flag = ex_income_player
+		clr_global_flag = ex_income_disabled
+		country_event = { 
+			id = exim.2
+			days = 0
+			}
+	}
+	option = {	   #disable mod
+		name = exim.1.2.3
+		#do nothing
+			
+		clr_global_flag = ex_income_player
+		clr_global_flag = ex_income_all	
+
+		clr_global_flag = ex_income_25
+		clr_global_flag = ex_income_50
+		clr_global_flag = ex_income_100
+
+		set_global_flag = ex_income_disabled
+		set_global_flag = ex_fire_starting_event
+	}
+}
+
+
+#how much Extra Income
+country_event = {
+	id = exim.2
+	title = exim.2.1.1
+	desc = exim.2.1.2
+	picture = ARTWORK_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		
+	}
+	
+	#fire_only_once = yes
+
+	option = {	#25
+		name = exim.2.2.1
+		set_global_flag = ex_income_25
+		clr_global_flag = ex_income_50
+		clr_global_flag = ex_income_100
+
+	}
+	
+	option = {	   #50
+		name = exim.2.2.2
+		set_global_flag = ex_income_50
+		clr_global_flag = ex_income_25
+		clr_global_flag = ex_income_100
+
+	}
+	option = {	   #100
+		name = exim.2.2.3
+		set_global_flag = ex_income_100
+		clr_global_flag = ex_income_50
+		clr_global_flag = ex_income_25
+
+	}
+}
+
+
+#get income
+country_event = {
+	id = exim.3
+	title = exim.3.1.1
+	desc = exim.3.1.2
+	picture = ARTWORK_eventPicture
+	
+	hidden = yes
+	
+	trigger = {
+		NOT = { has_global_flag = ex_income_disabled }
+		OR = {		#logic
+			has_global_flag = ex_income_all
+			AND = {
+				has_global_flag = ex_income_player
+				OR = {
+					ai = no
+					AI = no
+					}
+			}
+			#AND = {				#Made into separete event
+			#	has_global_flag = ex_income_disabled
+			#	OR = {
+			#		has_country_modifier = ex_income_25
+			#		has_country_modifier = ex_income_50
+			#		has_country_modifier = ex_income_100
+			#	}
+			#}
+		}
+		NOT = { 
+			OR = {   #prevent event reapearing
+				AND = {
+					has_global_flag = ex_income_25
+					has_country_modifier = extra_25_income
+				}
+				AND = {
+					has_global_flag = ex_income_50
+					has_country_modifier = extra_50_income
+				}
+				AND = {
+					has_global_flag = ex_income_100
+					has_country_modifier = extra_100_income
+				}
+			}
+		}
+		
+	}
+	
+
+	option = {	
+		name = exim.3.2.1
+		remove_country_modifier = extra_25_income
+		remove_country_modifier = extra_50_income
+		remove_country_modifier = extra_100_income
+		if = {
+			limit = {
+				has_global_flag = ex_income_25
+			}
+			add_country_modifier = { 
+				name = extra_25_income
+				duration = -1  
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = ex_income_50
+			}
+			add_country_modifier = { 
+				name = extra_50_income
+				duration = -1  
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = ex_income_100
+			}
+			add_country_modifier = { 
+				name = extra_100_income
+				duration = -1  
+			}
+		}
+	}
+
+}
+
+#take away income if player switch country
+country_event = {
+	id = exim.4
+	title = exim.4.1.1
+	desc = exim.4.1.2
+	picture = ARTWORK_eventPicture
+	
+	hidden = yes
+	
+	trigger = {
+		NOT = {
+			OR = {
+			has_global_flag = ex_income_all
+			AND = {
+				has_global_flag = ex_income_player
+				OR = {
+					ai = no
+					AI = no
+					}
+			}
+			}
+		}
+	}
+	
+
+	option = {	#Remove them ALL!
+		name = exim.4.2.1
+		remove_country_modifier = extra_25_income
+		remove_country_modifier = extra_50_income
+		remove_country_modifier = extra_100_income
+
+	}
+	
+}
+
+#take away income if disabled
+country_event = {
+	id = exim.5
+	title = exim.5.1.1
+	desc = exim.5.1.2
+	picture = ARTWORK_eventPicture
+	
+	hidden = yes
+	
+	trigger = {
+		has_global_flag = ex_income_disabled
+		OR = {
+			has_country_modifier = extra_100_income
+			has_country_modifier = extra_50_income
+			has_country_modifier = extra_25_income
+		}
+		
+	}
+	
+
+	option = {	
+		name = exim.5.2.1
+		remove_country_modifier = extra_25_income
+		remove_country_modifier = extra_50_income
+		remove_country_modifier = extra_100_income
+		
+	}
+
+}
+
+#take away income if switched from all to player
+country_event = {
+	id = exim.6
+	title = exim.6.1.1
+	desc = exim.6.1.2
+	picture = ARTWORK_eventPicture
+	
+	hidden = yes
+	
+	trigger = {
+		has_global_flag = ex_income_player
+		OR = {
+			ai = yes
+			AI = yes
+		}
+		OR = {
+			has_country_modifier = extra_100_income
+			has_country_modifier = extra_50_income
+			has_country_modifier = extra_25_income
+		}
+		
+		
+	}
+	
+
+	option = {	
+		name = exim.6.2.1
+		remove_country_modifier = extra_25_income
+		remove_country_modifier = extra_50_income
+		remove_country_modifier = extra_100_income
+		
+	}
+
+}

@@ -1,0 +1,29 @@
+country_decisions = {
+
+	extra_income_change_settings = {
+		major = yes
+		potential = {
+			
+		}
+		allow = {
+            NOT = { has_country_modifier = ex_changing_settings }
+		}
+		
+		effect = {
+			clr_global_flag = ex_fire_starting_event
+			add_country_modifier = { 
+				name = ex_changing_settings
+				duration = 30
+			}
+            country_event = { 
+                id = exim.1
+                days = 0
+                }
+            
+		}
+		ai_will_do = {
+			factor = 0      #never
+		}
+	}
+
+}

@@ -1,0 +1,13 @@
+#extra income moddifiers
+extra_25_income = {
+	global_tax_income = 300
+}
+extra_50_income = {
+	global_tax_income = 600
+}
+extra_100_income= {
+	global_tax_income = 1200
+}
+ex_changing_settings = {
+	#NULL
+}

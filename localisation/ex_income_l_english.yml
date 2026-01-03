@@ -1,0 +1,36 @@
+﻿l_english: 
+
+ 
+ #Events
+ exim.1.1.1:0 "Extra Income"
+ exim.1.1.2:0 "Who should get extra income?"
+ exim.1.2.1:0 "Player ONLY!"
+ exim.1.2.2:0 "For All (Ai + Player)"
+ exim.1.2.3:0 "Disable Mod"
+ exim.2.1.1:0 "Extra Income: How much"
+ exim.2.1.2:0 "How much?"
+ exim.2.2.1:0 "25"
+ exim.2.2.2:0 "50"
+ exim.2.2.3:0 "100"
+ exim.3.1.1:0 "Extra Income"
+ exim.3.1.2:0 "We have earned extra income"
+ exim.3.2.1:0 "Ok"
+ exim.3.1.1:0 "Extra Income"
+ exim.3.1.2:0 "We have lost extra income"
+ exim.3.2.1:0 "Ok"
+ 
+ #Modifiers
+ #Country
+ extra_25_income:0 "Extra Income 25"
+ extra_25_income_desc:0 "We get 25 ducats for nothing!!"
+ extra_50_income:0 "Extra Income 50"
+ extra_50_income_desc:0 "We get 50 ducats for nothing!"
+ extra_100_income:0 "Extra Income 100"
+ extra_100_income_desc:0 "We get 100 ducats for nothing!"
+ ex_changing_settings:0 "Recently changed settings"
+ ex_changing_settings_desc:0 "Recently changed settings for Extra Income mod"
+
+
+ #Decisions
+ extra_income_change_settings_title:0 "Extra Income: Change Settings"
+ extra_income_change_settings_desc:0 "Change Settings of Extra income mod"
