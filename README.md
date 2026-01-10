@@ -1,11 +1,11 @@
 TIMELINE:
 10.5.2024 1.0
 23.2.2025 1.1
-XX.X.XXXX 1.2
+10.1.2026 1.2
 
 Made by Elviska/Klop6
 
-Add event to choose to give 25/50/100 duckets each month to all/player states. Can be changed/disabled by decision.
+Add event to choose to give 25/50/100 ducats each month to all/player states. Can be changed/disabled by decision.
 
 
 ////////////////////////////////////////////////////
@@ -23,3 +23,4 @@ Join my Discord: https://discord.gg/ngcv6E6N9H
 ////////////////////////////////////////////////////
 //              PARADOX MODS DESCRIPTION
 ////////////////////////////////////////////////////
+//fix me
