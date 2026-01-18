@@ -23,4 +23,16 @@ Join my Discord: https://discord.gg/ngcv6E6N9H
 ////////////////////////////////////////////////////
 //              PARADOX MODS DESCRIPTION
 ////////////////////////////////////////////////////
-//fix me
+Extra Income
+Give the Player or All countries 25/50/100 ducats each month for nothing - depending on settings.
+On first month event will fire with the settings. On second month you should receive the income.
+Settings can be changed with decision. Mod can be disabled with same decision.
+
+
+Join my Discord: https://discord.gg/ngcv6E6N9H
+
+
+
+
+//Short Description
+Give the Player or All countries 25/50/100 ducats each month for nothing
